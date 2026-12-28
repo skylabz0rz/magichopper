@@ -1,0 +1,1071 @@
+[loop.main]
+parts = ["conveyor"]
+points = [[1.150000, 2.070000, 0.000000], [10.950000, 2.070000, 0.000000], [10.987067, 2.066349, 0.000000], [11.022710, 2.055537, 0.000000], [11.055558, 2.037979, 0.000000], [11.084350, 2.014350, 0.000000], [11.107979, 1.985558, 0.000000], [11.125537, 1.952710, 0.000000], [11.136349, 1.917067, 0.000000], [11.140000, 1.880000, 0.000000], [11.136349, 1.842933, 0.000000], [11.125537, 1.807290, 0.000000], [11.107979, 1.774442, 0.000000], [11.084350, 1.745650, 0.000000], [11.055558, 1.722021, 0.000000], [11.022710, 1.704463, 0.000000], [10.987067, 1.693651, 0.000000], [10.950000, 1.690000, 0.000000], [1.150000, 1.690000, 0.000000], [1.112933, 1.693651, 0.000000], [1.077290, 1.704463, 0.000000], [1.044442, 1.722021, 0.000000], [1.015650, 1.745650, 0.000000], [0.992021, 1.774442, 0.000000], [0.974463, 1.807290, 0.000000], [0.963651, 1.842933, 0.000000], [0.960000, 1.880000, 0.000000], [0.963651, 1.917067, 0.000000], [0.974463, 1.952710, 0.000000], [0.992021, 1.985558, 0.000000], [1.015650, 2.014350, 0.000000], [1.044442, 2.037979, 0.000000], [1.077290, 2.055537, 0.000000], [1.112933, 2.066349, 0.000000]]
+length = 20.791888
+segments = 88
+thickness = 0.026
+width = 1.15
+
+[[main_segment]]
+node = "main_000"
+index = 0
+
+[[main_segment]]
+node = "main_001"
+index = 1
+
+[[main_segment]]
+node = "main_002"
+index = 2
+
+[[main_segment]]
+node = "main_003"
+index = 3
+
+[[main_segment]]
+node = "main_004"
+index = 4
+
+[[main_segment]]
+node = "main_005"
+index = 5
+
+[[main_segment]]
+node = "main_006"
+index = 6
+
+[[main_segment]]
+node = "main_007"
+index = 7
+
+[[main_segment]]
+node = "main_008"
+index = 8
+
+[[main_segment]]
+node = "main_009"
+index = 9
+
+[[main_segment]]
+node = "main_010"
+index = 10
+
+[[main_segment]]
+node = "main_011"
+index = 11
+
+[[main_segment]]
+node = "main_012"
+index = 12
+
+[[main_segment]]
+node = "main_013"
+index = 13
+
+[[main_segment]]
+node = "main_014"
+index = 14
+
+[[main_segment]]
+node = "main_015"
+index = 15
+
+[[main_segment]]
+node = "main_016"
+index = 16
+
+[[main_segment]]
+node = "main_017"
+index = 17
+
+[[main_segment]]
+node = "main_018"
+index = 18
+
+[[main_segment]]
+node = "main_019"
+index = 19
+
+[[main_segment]]
+node = "main_020"
+index = 20
+
+[[main_segment]]
+node = "main_021"
+index = 21
+
+[[main_segment]]
+node = "main_022"
+index = 22
+
+[[main_segment]]
+node = "main_023"
+index = 23
+
+[[main_segment]]
+node = "main_024"
+index = 24
+
+[[main_segment]]
+node = "main_025"
+index = 25
+
+[[main_segment]]
+node = "main_026"
+index = 26
+
+[[main_segment]]
+node = "main_027"
+index = 27
+
+[[main_segment]]
+node = "main_028"
+index = 28
+
+[[main_segment]]
+node = "main_029"
+index = 29
+
+[[main_segment]]
+node = "main_030"
+index = 30
+
+[[main_segment]]
+node = "main_031"
+index = 31
+
+[[main_segment]]
+node = "main_032"
+index = 32
+
+[[main_segment]]
+node = "main_033"
+index = 33
+
+[[main_segment]]
+node = "main_034"
+index = 34
+
+[[main_segment]]
+node = "main_035"
+index = 35
+
+[[main_segment]]
+node = "main_036"
+index = 36
+
+[[main_segment]]
+node = "main_037"
+index = 37
+
+[[main_segment]]
+node = "main_038"
+index = 38
+
+[[main_segment]]
+node = "main_039"
+index = 39
+
+[[main_segment]]
+node = "main_040"
+index = 40
+
+[[main_segment]]
+node = "main_041"
+index = 41
+
+[[main_segment]]
+node = "main_042"
+index = 42
+
+[[main_segment]]
+node = "main_043"
+index = 43
+
+[[main_segment]]
+node = "main_044"
+index = 44
+
+[[main_segment]]
+node = "main_045"
+index = 45
+
+[[main_segment]]
+node = "main_046"
+index = 46
+
+[[main_segment]]
+node = "main_047"
+index = 47
+
+[[main_segment]]
+node = "main_048"
+index = 48
+
+[[main_segment]]
+node = "main_049"
+index = 49
+
+[[main_segment]]
+node = "main_050"
+index = 50
+
+[[main_segment]]
+node = "main_051"
+index = 51
+
+[[main_segment]]
+node = "main_052"
+index = 52
+
+[[main_segment]]
+node = "main_053"
+index = 53
+
+[[main_segment]]
+node = "main_054"
+index = 54
+
+[[main_segment]]
+node = "main_055"
+index = 55
+
+[[main_segment]]
+node = "main_056"
+index = 56
+
+[[main_segment]]
+node = "main_057"
+index = 57
+
+[[main_segment]]
+node = "main_058"
+index = 58
+
+[[main_segment]]
+node = "main_059"
+index = 59
+
+[[main_segment]]
+node = "main_060"
+index = 60
+
+[[main_segment]]
+node = "main_061"
+index = 61
+
+[[main_segment]]
+node = "main_062"
+index = 62
+
+[[main_segment]]
+node = "main_063"
+index = 63
+
+[[main_segment]]
+node = "main_064"
+index = 64
+
+[[main_segment]]
+node = "main_065"
+index = 65
+
+[[main_segment]]
+node = "main_066"
+index = 66
+
+[[main_segment]]
+node = "main_067"
+index = 67
+
+[[main_segment]]
+node = "main_068"
+index = 68
+
+[[main_segment]]
+node = "main_069"
+index = 69
+
+[[main_segment]]
+node = "main_070"
+index = 70
+
+[[main_segment]]
+node = "main_071"
+index = 71
+
+[[main_segment]]
+node = "main_072"
+index = 72
+
+[[main_segment]]
+node = "main_073"
+index = 73
+
+[[main_segment]]
+node = "main_074"
+index = 74
+
+[[main_segment]]
+node = "main_075"
+index = 75
+
+[[main_segment]]
+node = "main_076"
+index = 76
+
+[[main_segment]]
+node = "main_077"
+index = 77
+
+[[main_segment]]
+node = "main_078"
+index = 78
+
+[[main_segment]]
+node = "main_079"
+index = 79
+
+[[main_segment]]
+node = "main_080"
+index = 80
+
+[[main_segment]]
+node = "main_081"
+index = 81
+
+[[main_segment]]
+node = "main_082"
+index = 82
+
+[[main_segment]]
+node = "main_083"
+index = 83
+
+[[main_segment]]
+node = "main_084"
+index = 84
+
+[[main_segment]]
+node = "main_085"
+index = 85
+
+[[main_segment]]
+node = "main_086"
+index = 86
+
+[[main_segment]]
+node = "main_087"
+index = 87
+
+[[main_support]]
+z = 1.15
+y = 1.88
+r = 0.19
+kind = "plain"
+part = 0
+
+[[main_pulley]]
+node = "main_tail"
+radius_m = 0.19
+
+[[main_support]]
+z = 10.95
+y = 1.88
+r = 0.19
+kind = "drive"
+part = 0
+
+[[main_pulley]]
+node = "main_head"
+radius_m = 0.19
+
+[loop.collect]
+parts = ["body"]
+points = [[-2.800000, 3.560000, 0.000000], [-1.610000, 3.560000, 0.000000], [-1.590491, 3.558079, 0.000000], [-1.571732, 3.552388, 0.000000], [-1.554443, 3.543147, 0.000000], [-1.539289, 3.530711, 0.000000], [-1.526853, 3.515557, 0.000000], [-1.517612, 3.498268, 0.000000], [-1.511921, 3.479509, 0.000000], [-1.510000, 3.460000, 0.000000], [-1.511921, 3.440491, 0.000000], [-1.517612, 3.421732, 0.000000], [-1.526853, 3.404443, 0.000000], [-1.539289, 3.389289, 0.000000], [-1.554443, 3.376853, 0.000000], [-1.571732, 3.367612, 0.000000], [-1.590491, 3.361921, 0.000000], [-1.610000, 3.360000, 0.000000], [-2.800000, 3.360000, 0.000000], [-2.819509, 3.361921, 0.000000], [-2.838268, 3.367612, 0.000000], [-2.855557, 3.376853, 0.000000], [-2.870711, 3.389289, 0.000000], [-2.883147, 3.404443, 0.000000], [-2.892388, 3.421732, 0.000000], [-2.898079, 3.440491, 0.000000], [-2.900000, 3.460000, 0.000000], [-2.898079, 3.479509, 0.000000], [-2.892388, 3.498268, 0.000000], [-2.883147, 3.515557, 0.000000], [-2.870711, 3.530711, 0.000000], [-2.855557, 3.543147, 0.000000], [-2.838268, 3.552388, 0.000000], [-2.819509, 3.558079, 0.000000]]
+length = 3.007310
+segments = 18
+thickness = 0.026
+width = 0.6
+
+[[collect_segment]]
+node = "collect_000"
+index = 0
+
+[[collect_segment]]
+node = "collect_001"
+index = 1
+
+[[collect_segment]]
+node = "collect_002"
+index = 2
+
+[[collect_segment]]
+node = "collect_003"
+index = 3
+
+[[collect_segment]]
+node = "collect_004"
+index = 4
+
+[[collect_segment]]
+node = "collect_005"
+index = 5
+
+[[collect_segment]]
+node = "collect_006"
+index = 6
+
+[[collect_segment]]
+node = "collect_007"
+index = 7
+
+[[collect_segment]]
+node = "collect_008"
+index = 8
+
+[[collect_segment]]
+node = "collect_009"
+index = 9
+
+[[collect_segment]]
+node = "collect_010"
+index = 10
+
+[[collect_segment]]
+node = "collect_011"
+index = 11
+
+[[collect_segment]]
+node = "collect_012"
+index = 12
+
+[[collect_segment]]
+node = "collect_013"
+index = 13
+
+[[collect_segment]]
+node = "collect_014"
+index = 14
+
+[[collect_segment]]
+node = "collect_015"
+index = 15
+
+[[collect_segment]]
+node = "collect_016"
+index = 16
+
+[[collect_segment]]
+node = "collect_017"
+index = 17
+
+[[collect_support]]
+z = -2.8
+y = 3.46
+r = 0.1
+kind = "plain"
+part = 0
+
+[[collect_pulley]]
+node = "collect_tail"
+radius_m = 0.1
+
+[[collect_support]]
+z = -1.61
+y = 3.46
+r = 0.1
+kind = "drive"
+part = 0
+
+[[collect_pulley]]
+node = "collect_head"
+radius_m = 0.1
+
+[path]
+points = [[-2.300000, 0.910000], [-2.383889, 0.901738], [-2.464554, 0.877268], [-2.538895, 0.837532], [-2.604056, 0.784056], [-2.657532, 0.718895], [-2.697268, 0.644554], [-2.721738, 0.563889], [-2.730000, 0.480000], [-2.721738, 0.396111], [-2.697268, 0.315446], [-2.657532, 0.241105], [-2.604056, 0.175944], [-2.538895, 0.122468], [-2.464554, 0.082732], [-2.383889, 0.058262], [-2.300000, 0.050000], [2.300000, 0.050000], [2.383889, 0.058262], [2.464554, 0.082732], [2.538895, 0.122468], [2.604056, 0.175944], [2.657532, 0.241105], [2.697268, 0.315446], [2.721738, 0.396111], [2.730000, 0.480000], [2.721738, 0.563889], [2.697268, 0.644554], [2.657532, 0.718895], [2.604056, 0.784056], [2.538895, 0.837532], [2.464554, 0.877268], [2.383889, 0.901738], [2.300000, 0.910000]]
+length = 11.897432
+
+[[track]]
+node = "shoe_l_00"
+side = 1
+phase_m = 0.123932
+
+[[track]]
+node = "shoe_l_01"
+side = 1
+phase_m = 0.371795
+
+[[track]]
+node = "shoe_l_02"
+side = 1
+phase_m = 0.619658
+
+[[track]]
+node = "shoe_l_03"
+side = 1
+phase_m = 0.867521
+
+[[track]]
+node = "shoe_l_04"
+side = 1
+phase_m = 1.115384
+
+[[track]]
+node = "shoe_l_05"
+side = 1
+phase_m = 1.363247
+
+[[track]]
+node = "shoe_l_06"
+side = 1
+phase_m = 1.611111
+
+[[track]]
+node = "shoe_l_07"
+side = 1
+phase_m = 1.858974
+
+[[track]]
+node = "shoe_l_08"
+side = 1
+phase_m = 2.106837
+
+[[track]]
+node = "shoe_l_09"
+side = 1
+phase_m = 2.354700
+
+[[track]]
+node = "shoe_l_10"
+side = 1
+phase_m = 2.602563
+
+[[track]]
+node = "shoe_l_11"
+side = 1
+phase_m = 2.850426
+
+[[track]]
+node = "shoe_l_12"
+side = 1
+phase_m = 3.098290
+
+[[track]]
+node = "shoe_l_13"
+side = 1
+phase_m = 3.346153
+
+[[track]]
+node = "shoe_l_14"
+side = 1
+phase_m = 3.594016
+
+[[track]]
+node = "shoe_l_15"
+side = 1
+phase_m = 3.841879
+
+[[track]]
+node = "shoe_l_16"
+side = 1
+phase_m = 4.089742
+
+[[track]]
+node = "shoe_l_17"
+side = 1
+phase_m = 4.337605
+
+[[track]]
+node = "shoe_l_18"
+side = 1
+phase_m = 4.585468
+
+[[track]]
+node = "shoe_l_19"
+side = 1
+phase_m = 4.833332
+
+[[track]]
+node = "shoe_l_20"
+side = 1
+phase_m = 5.081195
+
+[[track]]
+node = "shoe_l_21"
+side = 1
+phase_m = 5.329058
+
+[[track]]
+node = "shoe_l_22"
+side = 1
+phase_m = 5.576921
+
+[[track]]
+node = "shoe_l_23"
+side = 1
+phase_m = 5.824784
+
+[[track]]
+node = "shoe_l_24"
+side = 1
+phase_m = 6.072647
+
+[[track]]
+node = "shoe_l_25"
+side = 1
+phase_m = 6.320511
+
+[[track]]
+node = "shoe_l_26"
+side = 1
+phase_m = 6.568374
+
+[[track]]
+node = "shoe_l_27"
+side = 1
+phase_m = 6.816237
+
+[[track]]
+node = "shoe_l_28"
+side = 1
+phase_m = 7.064100
+
+[[track]]
+node = "shoe_l_29"
+side = 1
+phase_m = 7.311963
+
+[[track]]
+node = "shoe_l_30"
+side = 1
+phase_m = 7.559826
+
+[[track]]
+node = "shoe_l_31"
+side = 1
+phase_m = 7.807690
+
+[[track]]
+node = "shoe_l_32"
+side = 1
+phase_m = 8.055553
+
+[[track]]
+node = "shoe_l_33"
+side = 1
+phase_m = 8.303416
+
+[[track]]
+node = "shoe_l_34"
+side = 1
+phase_m = 8.551279
+
+[[track]]
+node = "shoe_l_35"
+side = 1
+phase_m = 8.799142
+
+[[track]]
+node = "shoe_l_36"
+side = 1
+phase_m = 9.047005
+
+[[track]]
+node = "shoe_l_37"
+side = 1
+phase_m = 9.294869
+
+[[track]]
+node = "shoe_l_38"
+side = 1
+phase_m = 9.542732
+
+[[track]]
+node = "shoe_l_39"
+side = 1
+phase_m = 9.790595
+
+[[track]]
+node = "shoe_l_40"
+side = 1
+phase_m = 10.038458
+
+[[track]]
+node = "shoe_l_41"
+side = 1
+phase_m = 10.286321
+
+[[track]]
+node = "shoe_l_42"
+side = 1
+phase_m = 10.534184
+
+[[track]]
+node = "shoe_l_43"
+side = 1
+phase_m = 10.782047
+
+[[track]]
+node = "shoe_l_44"
+side = 1
+phase_m = 11.029911
+
+[[track]]
+node = "shoe_l_45"
+side = 1
+phase_m = 11.277774
+
+[[track]]
+node = "shoe_l_46"
+side = 1
+phase_m = 11.525637
+
+[[track]]
+node = "shoe_l_47"
+side = 1
+phase_m = 11.773500
+
+[[wheel]]
+node = "sprocket_l"
+side = 1
+radius_m = 0.405
+
+[[wheel]]
+node = "idler_l"
+side = 1
+radius_m = 0.405
+
+[[wheel]]
+node = "road_0_l"
+side = 1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_1_l"
+side = 1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_2_l"
+side = 1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_3_l"
+side = 1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_4_l"
+side = 1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_5_l"
+side = 1
+radius_m = 0.28
+
+[[wheel]]
+node = "return_0_l"
+side = 1
+radius_m = 0.12
+carrier = true
+
+[[wheel]]
+node = "return_1_l"
+side = 1
+radius_m = 0.12
+carrier = true
+
+[[track]]
+node = "shoe_r_00"
+side = -1
+phase_m = 0.123932
+
+[[track]]
+node = "shoe_r_01"
+side = -1
+phase_m = 0.371795
+
+[[track]]
+node = "shoe_r_02"
+side = -1
+phase_m = 0.619658
+
+[[track]]
+node = "shoe_r_03"
+side = -1
+phase_m = 0.867521
+
+[[track]]
+node = "shoe_r_04"
+side = -1
+phase_m = 1.115384
+
+[[track]]
+node = "shoe_r_05"
+side = -1
+phase_m = 1.363247
+
+[[track]]
+node = "shoe_r_06"
+side = -1
+phase_m = 1.611111
+
+[[track]]
+node = "shoe_r_07"
+side = -1
+phase_m = 1.858974
+
+[[track]]
+node = "shoe_r_08"
+side = -1
+phase_m = 2.106837
+
+[[track]]
+node = "shoe_r_09"
+side = -1
+phase_m = 2.354700
+
+[[track]]
+node = "shoe_r_10"
+side = -1
+phase_m = 2.602563
+
+[[track]]
+node = "shoe_r_11"
+side = -1
+phase_m = 2.850426
+
+[[track]]
+node = "shoe_r_12"
+side = -1
+phase_m = 3.098290
+
+[[track]]
+node = "shoe_r_13"
+side = -1
+phase_m = 3.346153
+
+[[track]]
+node = "shoe_r_14"
+side = -1
+phase_m = 3.594016
+
+[[track]]
+node = "shoe_r_15"
+side = -1
+phase_m = 3.841879
+
+[[track]]
+node = "shoe_r_16"
+side = -1
+phase_m = 4.089742
+
+[[track]]
+node = "shoe_r_17"
+side = -1
+phase_m = 4.337605
+
+[[track]]
+node = "shoe_r_18"
+side = -1
+phase_m = 4.585468
+
+[[track]]
+node = "shoe_r_19"
+side = -1
+phase_m = 4.833332
+
+[[track]]
+node = "shoe_r_20"
+side = -1
+phase_m = 5.081195
+
+[[track]]
+node = "shoe_r_21"
+side = -1
+phase_m = 5.329058
+
+[[track]]
+node = "shoe_r_22"
+side = -1
+phase_m = 5.576921
+
+[[track]]
+node = "shoe_r_23"
+side = -1
+phase_m = 5.824784
+
+[[track]]
+node = "shoe_r_24"
+side = -1
+phase_m = 6.072647
+
+[[track]]
+node = "shoe_r_25"
+side = -1
+phase_m = 6.320511
+
+[[track]]
+node = "shoe_r_26"
+side = -1
+phase_m = 6.568374
+
+[[track]]
+node = "shoe_r_27"
+side = -1
+phase_m = 6.816237
+
+[[track]]
+node = "shoe_r_28"
+side = -1
+phase_m = 7.064100
+
+[[track]]
+node = "shoe_r_29"
+side = -1
+phase_m = 7.311963
+
+[[track]]
+node = "shoe_r_30"
+side = -1
+phase_m = 7.559826
+
+[[track]]
+node = "shoe_r_31"
+side = -1
+phase_m = 7.807690
+
+[[track]]
+node = "shoe_r_32"
+side = -1
+phase_m = 8.055553
+
+[[track]]
+node = "shoe_r_33"
+side = -1
+phase_m = 8.303416
+
+[[track]]
+node = "shoe_r_34"
+side = -1
+phase_m = 8.551279
+
+[[track]]
+node = "shoe_r_35"
+side = -1
+phase_m = 8.799142
+
+[[track]]
+node = "shoe_r_36"
+side = -1
+phase_m = 9.047005
+
+[[track]]
+node = "shoe_r_37"
+side = -1
+phase_m = 9.294869
+
+[[track]]
+node = "shoe_r_38"
+side = -1
+phase_m = 9.542732
+
+[[track]]
+node = "shoe_r_39"
+side = -1
+phase_m = 9.790595
+
+[[track]]
+node = "shoe_r_40"
+side = -1
+phase_m = 10.038458
+
+[[track]]
+node = "shoe_r_41"
+side = -1
+phase_m = 10.286321
+
+[[track]]
+node = "shoe_r_42"
+side = -1
+phase_m = 10.534184
+
+[[track]]
+node = "shoe_r_43"
+side = -1
+phase_m = 10.782047
+
+[[track]]
+node = "shoe_r_44"
+side = -1
+phase_m = 11.029911
+
+[[track]]
+node = "shoe_r_45"
+side = -1
+phase_m = 11.277774
+
+[[track]]
+node = "shoe_r_46"
+side = -1
+phase_m = 11.525637
+
+[[track]]
+node = "shoe_r_47"
+side = -1
+phase_m = 11.773500
+
+[[wheel]]
+node = "sprocket_r"
+side = -1
+radius_m = 0.405
+
+[[wheel]]
+node = "idler_r"
+side = -1
+radius_m = 0.405
+
+[[wheel]]
+node = "road_0_r"
+side = -1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_1_r"
+side = -1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_2_r"
+side = -1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_3_r"
+side = -1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_4_r"
+side = -1
+radius_m = 0.28
+
+[[wheel]]
+node = "road_5_r"
+side = -1
+radius_m = 0.28
+
+[[wheel]]
+node = "return_0_r"
+side = -1
+radius_m = 0.12
+carrier = true
+
+[[wheel]]
+node = "return_1_r"
+side = -1
+radius_m = 0.12
+carrier = true

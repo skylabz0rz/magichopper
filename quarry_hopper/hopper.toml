@@ -1,0 +1,435 @@
+name = "Quarry Hopper"
+
+[model]
+file = "hopper.mesh"
+rig = "hopper_rig.toml"
+frames = [{ body = "frame" }]
+
+[scripts]
+step = "step.luau"
+render = "render.luau"
+
+[[body]]
+name = "frame"
+part = "body"
+mass = 21000
+center_of_mass = [0.0, 0.74, -0.25]
+inertia_box = [1.9, 1.6, 2.7]
+friction = 0.95
+damping = { linear = 0.06, angular = 0.48 }
+shape = [
+  { box = [0.11, 0.17, 2.28], at = [-0.79, 0.57, -0.40] },
+  { box = [0.11, 0.17, 2.28], at = [0.79, 0.57, -0.40] },
+  { box = [1.72, 0.030, 2.28], at = [0, 0.76, -0.42], walk = true },
+  { box = [0.34, 0.42, 0.32], at = [1.15, 1.21, 0.00], walk = true },
+  { box = [0.16, 0.025, 0.35], at = [1.94, 0.315, 0.04], walk = true },
+  { box = [0.16, 0.025, 0.35], at = [1.80, 0.545, 0.04], walk = true },
+  { box = [0.74, 0.045, 1.095], at = [0, 1.085, -1.615], grains = true },
+  { box = [0.045, 1.09, 1.095], at = [-1.19, 2.145, -1.615], rot_deg = [0, 0, 21.75], grains = true },
+  { box = [0.045, 1.09, 1.095], at = [1.19, 2.145, -1.615], rot_deg = [0, 0, -21.75], grains = true },
+  { box = [1.55, 1.015, 0.04], at = [0, 2.145, -0.48], grains = true },
+  { box = [1.55, 1.015, 0.04], at = [0, 2.145, -2.75], grains = true },
+]
+
+[[body]]
+name = "turntable"
+part = "turntable"
+origin = [0, 1.38, 1.15]
+shape = [{ box = [0.50, 0.09, 0.50], at = [0, 1.40, 1.15] }]
+
+[[joint]]
+name = "slew"
+kind = "hinge"
+posed = true
+parent = "frame"
+child = "turntable"
+at = [0, 1.38, 1.15]
+axis = [0, 1, 0]
+min_deg = -70
+max_deg = 70
+
+[[ram]]
+name = "slew_ram"
+joint = "slew"
+pump = "hand"
+rate_deg = 12
+
+[[body]]
+name = "conveyor"
+part = "conveyor"
+origin = [0, 1.88, 1.15]
+shape = [
+  { box = [0.72, 0.27, 4.88], at = [0, 1.66, 5.95] },
+  { box = [0.70, 0.28, 0.30], at = [0, 1.71, 11.02] },
+]
+
+[[joint]]
+name = "lift"
+kind = "hinge"
+posed = true
+parent = "turntable"
+child = "conveyor"
+at = [0, 1.88, 1.15]
+axis = [-1, 0, 0]
+min_deg = 5
+max_deg = 32
+start_deg = 10
+
+[[ram]]
+name = "lift_ram"
+joint = "lift"
+pump = "hand"
+rate_deg = 4
+
+[[seat]]
+name = "operator"
+body = "frame"
+part = "operator_seat"
+spring = { hz = 2.0, damping = 0.7, travel = 0.025 }
+eye = [1.15, 2.55, -0.08]
+fov_deg = 78
+chase_focus = { body = "frame", at = [0, 2.8, 4] }
+chase_distance_scale = 1.45
+
+[[driver]]
+seat = "operator"
+clip = "Sit"
+on = "operator_seat"
+hands = [{ part = "lever_left", mark = "grip" }, { part = "lever_right", mark = "grip" }]
+feet = [{ part = "footrest_left", mark = "pad" }, { part = "footrest_right", mark = "pad" }]
+
+[[control]]
+name = "lift"
+kind = "axis"
+label = "Conveyor height"
+key = "I / K"
+ends = ["lower", "raise"]
+
+[[control]]
+name = "swing"
+kind = "axis"
+label = "Conveyor swivel"
+key = "J / L"
+ends = ["right", "left"]
+
+[[control]]
+name = "home"
+kind = "press"
+label = "Center conveyor"
+key = "Y"
+prompts = [{ text = "Center conveyor" }]
+
+[[control]]
+name = "low"
+kind = "press"
+label = "Low truck preset"
+key = "U"
+prompts = [{ text = "Set low discharge height" }]
+
+[[control]]
+name = "high"
+kind = "press"
+label = "Tall truck preset"
+key = "O"
+prompts = [{ text = "Set tall discharge height" }]
+
+[[control]]
+name = "dirt"
+kind = "press"
+label = "Collect dirt"
+key = "G"
+prompts = [{ text = "Toggle dirt collection" }]
+
+[[control]]
+name = "rock"
+kind = "press"
+label = "Crush rocks"
+key = "N"
+prompts = [{ text = "Toggle rock collection" }]
+
+[[control]]
+name = "stop"
+kind = "press"
+label = "Stop feed"
+key = "V"
+prompts = [{ text = "Stop material feed" }]
+
+[[control]]
+name = "unload"
+kind = "press"
+label = "Unload stored material"
+key = "M"
+prompts = [{ text = "Toggle discharge conveyor" }]
+
+[[panel]]
+name = "feed_panel"
+body = "frame"
+at = [1.72, 1.54, 0.44]
+reach = 1.45
+controls = ["dirt", "rock", "stop", "unload", "low", "high", "home"]
+
+[[value]]
+name = "material"
+
+[[value]]
+name = "drill_stroke"
+
+[[value]]
+name = "unloading"
+
+[[value]]
+name = "drive_travel"
+
+[[value]]
+name = "drive_steer"
+
+[[value]]
+name = "drive_brake"
+
+[[belt]]
+name = "main"
+body = "conveyor"
+loop = "main"
+speed = 4
+area = 0.085
+rider_lift = 0.065
+hood = { front = 0.43, foot = -0.49 }
+drop = 0.30
+
+[[intake]]
+name = "chute"
+body = "frame"
+at = [0, 1.13, -1.40]
+half = [0.46, 0.16, 0.25]
+rate = 1000
+onto = "main"
+
+[[engine]]
+name = "conveyor_power"
+seat = "operator"
+idle_rpm = 750
+rated_rpm = 2100
+start_s = 0.6
+power = 450000
+governor = { range = "range.position", range_rpm = [1250, 1450, 1650, 1800, 1950, 2100], demand = "yard_drive.push", demand_free = 0.2, demand_full = 0.8, load_rpm = 200 }
+
+[[track_pair]]
+name = "tracks"
+x = 1.30
+axle_y = 0.48
+radius = 0.48
+width = 0.85
+stations = 11
+spacing = 0.46
+flat_length = 0.46
+friction = 1.0
+keyed = 1.0
+shear_gain = 1.0
+wear = 2
+longitudinal_friction = 2.65
+lateral_friction = 1.0
+rolling_resistance = 0.03
+compact_depth = 0.6
+
+[[filter]]
+name = "track_input"
+throttle = "drive_travel.value"
+steer = "drive_steer.value"
+
+[[hydrostatic_drive]]
+name = "yard_drive"
+engine = "conveyor_power"
+tracks = "tracks"
+left = "track_input.left"
+right = "track_input.right"
+brake = "drive_brake.value"
+range = { speed = "range.value" }
+mass = "machine"
+rimpull = 490000
+top_speed = 15.0
+stroke_s = 0.60
+brake_rise_s = 0.12
+pivot_speed = 0.23
+turn_speed = 0.28
+load_sense = 0.8
+
+[[control]]
+name = "range"
+kind = "select"
+positions = [0.10, 0.233333, 0.40, 0.60, 0.80, 1.0]
+start = 2
+
+[[control]]
+name = "travel"
+kind = "axis"
+label = "Travel"
+ends = ["reverse", "forward"]
+key = "W / S"
+pad = "-LS y"
+stick = "-left y"
+
+[[control]]
+name = "steer"
+kind = "axis"
+label = "Steer"
+ends = ["left", "right"]
+key = "D / A"
+pad = "LS x"
+stick = "left x"
+
+[[control]]
+name = "brake"
+kind = "hold"
+label = "Brake"
+key = "Space"
+
+[[control]]
+name = "park"
+kind = "toggle"
+label = "Parking brake"
+key = "P"
+
+[warning_light]
+part = "body"
+at = [0, 4.18, -2.08]
+
+[[body]]
+name = "carriage"
+part = "carriage"
+origin = [0, 2.99, -3.06]
+mass = 160
+sleeps = false
+inertia_box = [0.15, 0.20, 0.15]
+shape = [{ box = [0.11, 0.06, 0.11], at = [0, 2.99, -3.06], ground = false }]
+
+[[body]]
+name = "auger"
+part = "auger"
+origin = [-0.49, 3.03, -3.06]
+mass = 430
+inertia_box = [0.42, 0.68, 0.42]
+cut = { sharpness = 0.005 }
+# The three pitched teeth travel tangentially around the bore. Keep loose spoil clear for the pickup.
+shape = [
+  { box = [0.14, 0.035, 0.13], at = [-0.490, 1.76, -2.750], rot_deg = [18, 90, 0], sharpness = 0.005, cut_margin = 0.06 },
+  { box = [0.14, 0.035, 0.13], at = [-0.222, 1.76, -3.215], rot_deg = [18, -150, 0], sharpness = 0.005, cut_margin = 0.06 },
+  { box = [0.14, 0.035, 0.13], at = [-0.758, 1.76, -3.215], rot_deg = [18, -30, 0], sharpness = 0.005, cut_margin = 0.06 },
+]
+
+[[body]]
+name = "auger_right"
+part = "auger_right"
+origin = [0.49, 3.03, -3.06]
+mass = 430
+inertia_box = [0.42, 0.68, 0.42]
+cut = { sharpness = 0.005 }
+# The three pitched teeth travel tangentially around the bore. Keep loose spoil clear for the pickup.
+shape = [
+  { box = [0.14, 0.035, 0.13], at = [0.490, 1.76, -2.750], rot_deg = [18, -90, 0], sharpness = 0.005, cut_margin = 0.06 },
+  { box = [0.14, 0.035, 0.13], at = [0.222, 1.76, -3.215], rot_deg = [18, 150, 0], sharpness = 0.005, cut_margin = 0.06 },
+  { box = [0.14, 0.035, 0.13], at = [0.758, 1.76, -3.215], rot_deg = [18, 30, 0], sharpness = 0.005, cut_margin = 0.06 },
+]
+
+[[joint]]
+name = "plunge"
+kind = "slider"
+parent = "frame"
+child = "carriage"
+at = [0, 2.99, -3.06]
+axis = [0, -1, 0]
+min = 0
+max = 2.5
+
+[[ram]]
+name = "plunge_ram"
+joint = "plunge"
+pump = "hand"
+rate = 0.85
+relief = 200000
+inertia = 1020
+
+[[joint]]
+name = "drill_spin"
+kind = "hinge"
+parent = "carriage"
+child = "auger"
+at = [-0.49, 2.99, -3.06]
+axis = [0, 1, 0]
+turns = true
+
+[[ram]]
+name = "rotary_motor"
+joint = "drill_spin"
+pump = "hand"
+rate_deg = 240
+relief = 160000
+inertia = 45
+
+[[joint]]
+name = "spin_right"
+kind = "hinge"
+parent = "carriage"
+child = "auger_right"
+at = [0.49, 2.99, -3.06]
+axis = [0, 1, 0]
+turns = true
+
+[[ram]]
+name = "right_motor"
+joint = "spin_right"
+pump = "hand"
+rate_deg = 240
+relief = 160000
+inertia = 45
+
+[[container]]
+name = "bin"
+body = "frame"
+metal = true
+hopper = { floor_half_width = 0.74, rail_half_width = 1.55, floor_y = 1.13, knee_y = 3.12, rail_y = 3.16, front_z = -0.52, chute_z = -2.04, lip_z = -2.71, lip_rise = 0.12, front_lean_deg = 0 }
+mouth = { at = [0, 1.13, -1.40], half = [0.44, 0.25], draw_lps = 120, into = "chute" }
+
+[[belt]]
+name = "pickup"
+body = "frame"
+loop = "collect"
+speed = 0.95
+area = 0.10
+drop = 0.12
+hood = { front = 0.10, foot = -0.16 }
+
+[[intake]]
+name = "cuttings"
+body = "carriage"
+at = [0, 1.97, -3.06]
+half = [1.03, 0.38, 0.63]
+rate = 540
+onto = "pickup"
+
+[[intake]]
+name = "rock_chips"
+body = "carriage"
+at = [0, 1.86, -3.06]
+half = [1.03, 0.38, 0.63]
+rate = 360
+crush = true
+onto = "pickup"
+
+[[jaw]]
+name = "crusher"
+body = "carriage"
+onto = "pickup"
+at = [0, 1.89, -3.06]
+half = [1.02, 0.57]
+reach = 0.26
+lift = 0.52
+chamber = 0.55
+fit = [0.82, 0.85]
+whole_m3 = 0.16
+break_s = 0.55
+break_lift = 0.26
+break_throw = 0.025
+rate_lps = 95
+yield = 1.0
+crush = true
+draw = { fixed_top = [2.33, -3.49], fixed_foot = [1.76, -3.17], swing_top = [2.33, -2.63], swing_foot = [1.76, -2.95], stroke_s = 0.24, parts = 3, least_m3 = 0.03 }

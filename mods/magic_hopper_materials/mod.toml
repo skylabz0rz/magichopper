@@ -1,0 +1,5 @@
+name = "Magic Hopper Material Feed"
+version = "0.2.0"
+loader = "4.0.6"
+game = ["8bc760ee0dcf"]
+events = ["tick"]

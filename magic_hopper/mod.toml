@@ -1,0 +1,8 @@
+format = 2
+id = "magic_hopper"
+name = "Magic Hopper"
+version = 6
+
+[[item]]
+id = "mh_loader"
+file = "hopper.toml"

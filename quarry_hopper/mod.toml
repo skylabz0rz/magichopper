@@ -1,0 +1,8 @@
+format = 2
+id = "quarry_hopper"
+name = "Quarry Hopper"
+version = 4
+
+[[item]]
+id = "qh_loader"
+file = "hopper.toml"
