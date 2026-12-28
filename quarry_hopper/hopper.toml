@@ -151,7 +151,7 @@ prompts = [{ text = "Toggle rock collection" }]
 name = "stop"
 kind = "press"
 label = "Stop feed"
-key = "V"
+key = "0"
 prompts = [{ text = "Stop material feed" }]
 
 [[control]]

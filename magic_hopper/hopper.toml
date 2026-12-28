@@ -147,7 +147,7 @@ prompts = [{ text = "Toggle crushed rock feed" }]
 name = "stop"
 kind = "press"
 label = "Stop feed"
-key = "V"
+key = "0"
 prompts = [{ text = "Stop material feed" }]
 
 [[panel]]
