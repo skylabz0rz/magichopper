@@ -19,16 +19,21 @@ SILVER = "929e9d"
 RUBBER = "272b2d"
 
 TRACK_X = 1.30
-TRACK_WIDTH = .62
-TRACK_END = 1.84
-TRACK_Y = .36
-TRACK_RADIUS = .31
-SHOES_PER_SIDE = 48
+# The track contact plane is 0.30 m below the original chassis datum.
+TRACK_GROUND = -.30
+SHOES_PER_SIDE = 52
 DRILL_Z = -3.06
 
 
+def track_dimensions(extractor):
+    # Half the distance between end wheels, contact radius, and full shoe width.
+    return (2.53, .60, .96) if extractor else (2.30, .55, .90)
+
+
 def track_path(extractor=False):
-    end, radius, axle = (2.30, .43, .48) if extractor else (TRACK_END, TRACK_RADIUS, TRACK_Y)
+    end, contact_radius, _ = track_dimensions(extractor)
+    axle = TRACK_GROUND + contact_radius
+    radius = contact_radius - .048
     # Points are (z, y), ordered forward along the ground run.
     rear = [(-end - radius*sin(pi*i/16),
              axle + radius*cos(pi*i/16)) for i in range(17)]
@@ -53,33 +58,39 @@ def track_shoes(extractor=False):
 
 
 def rollers(extractor=False):
-    end, y, rad = (2.30, .48, .405) if extractor else (TRACK_END, TRACK_Y, .285)
-    yield "sprocket", -end, y, rad
-    yield "idler", end, y, rad
+    end, radius, _ = track_dimensions(extractor)
+    y = TRACK_GROUND + radius
+    for name, z in (("sprocket", -end), ("idler", end)):
+        yield name, z, y, radius - .074
+    road = radius * .59
     for i in range(6):
-        yield f"road_{i}", (i - 2.5)*(.69 if extractor else .53), (.355 if extractor else .295), (.28 if extractor else .22)
+        yield f"road_{i}", (i - 2.5) * (2*end / 7), TRACK_GROUND + .073 + road, road
     for i in range(2):
-        yield f"return_{i}", (i - .5)*1.8, (.75 if extractor else .525), .12
+        yield f"return_{i}", (i - .5) * end, y + radius - .19, .12
 
 
-def running_gear(m):
+def running_gear(m, extractor):
+    end, radius, _ = track_dimensions(extractor)
+    axle = TRACK_GROUND + radius
     for side in (-1, 1):
         x = side * TRACK_X
-        m.box((x-.13, .32, -1.91), (x+.13, .49, 1.91), STEEL)
-        m.box((x-.17, .43, -1.71), (x+.17, .51, 1.71), ORANGE)
+        m.box((x-.13, axle-.08, -end), (x+.13, axle+.12, end), STEEL)
+        m.box((x-.17, axle+.06, -end+.2), (x+.17, axle+.15, end-.2), ORANGE)
         rail_x = side * .79
         m.box((rail_x-.11, .40, -2.67), (rail_x+.11, .75, 1.90), STEEL)
         for z in (-1.38, 1.38):
-            m.bar((rail_x, .50, z), (x, .42, z), .09, DARK, 12)
+            m.bar((rail_x, .56, z), (x, axle+.06, z), .10, DARK, 12)
 
 
 def crawler(m, side, suffix, extractor=False):
     x = side * TRACK_X
-    for i, _, z, y, angle in track_shoes(extractor):
+    shoes = list(track_shoes(extractor))
+    half_shoe = (shoes[1][1] - shoes[0][1]) * .47
+    for i, _, z, y, angle in shoes:
         # Local +z follows the belt and local -y faces the ground on the bottom run.
         m.part(f"shoe_{suffix}_{i:02}", (x, y, z), "body", rotation_x=angle)
-        w = .425 if extractor else TRACK_WIDTH/2
-        m.box((x-w, y-.022, z-.088), (x+w, y+.022, z+.088), STEEL)
+        w = track_dimensions(extractor)[2] / 2
+        m.box((x-w, y-.022, z-half_shoe), (x+w, y+.022, z+half_shoe), STEEL)
         m.box((x-w+.014, y-.048, z-.019), (x+w-.014, y-.019, z+.019), "626b70")
         for dx in (-.19, .19):
             m.box((x+dx-.036, y+.018, z-.065), (x+dx+.036, y+.050, z+.065), DARK)
@@ -235,10 +246,19 @@ def operator_station(m):
         m.part(pedal + "_pad", (x, 1.31, .34), pedal)
 
 
+def belt_rollers(tail, head, height, radius):
+    # The top of each roller is tangent to the belt strand it supports.
+    for kind, pitch, level, r in (("idler", .82, height+radius, radius*.35),
+                                  ("return", 1.60, height-radius, radius*.32)):
+        count = max(1, round((head-tail)/pitch))
+        for i in range(count):
+            yield kind, tail+(i+.5)*(head-tail)/count, level-r, r
+
+
 def model(extractor=False):
     m = Model()
     m.part("body")
-    running_gear(m)
+    running_gear(m, extractor)
     m.box((-1.72, .731, -2.67), (1.72, .79, 1.90), STEEL)
     m.box((-1.72, .75, -2.55), (-.75, 1.28, .86), ORANGE)
     for i in range(8):
@@ -323,6 +343,9 @@ def model(extractor=False):
         for x in (-.34, .34):
             m.bar((x, 3.14, -2.69), (x, 3.48, -2.83), .048, STEEL, 10)
             m.box((x-.035, 3.34, -2.89), (x+.035, 3.57, -1.51), ORANGE)
+    if extractor:
+        for _, z, y, r in belt_rollers(-2.80, -1.61, 3.46, .10):
+            m.bar((-.34, y, z), (.34, y, z), r, SILVER, 16)
     telescoping_drill(m, extractor)
     beacon(m)
     operator_station(m)
@@ -347,12 +370,13 @@ def model(extractor=False):
             end = z+.98
             m.bar((x,1.44,z),(x,1.82,end),.039,STEEL)
             m.bar((x,1.44,end),(x,1.82,end),.032,STEEL)
-            if side == 1:
-                m.bar((-.59,1.92,z),(.59,1.92,z),.049,SILVER,16)
         m.box((x-.06, 1.89, 1.03), (x+.06, 2.27, 2.87), AMBER)
         m.box((x-.06, 1.53, 10.59), (x+.06, 2.21, 11.36), STEEL)
     m.box((-.70, 1.42, 11.29), (.70, 2.22, 11.37), ORANGE)
     m.box((-.42, 1.33, 10.77), (.42, 1.42, 11.35), DARK)
+
+    for _, z, y, r in belt_rollers(TAIL, HEAD, PIVOT[1], RADIUS):
+        m.bar((-.66, y, z), (.66, y, z), r, SILVER, 16)
 
     for label, z in [("tail", TAIL), ("head", HEAD)]:
         m.part("main_"+label, (0, PIVOT[1], z), "conveyor")
@@ -386,9 +410,12 @@ def loop_rig(name, part, tail, head, height, radius, segments, width):
     ]
     for i in range(segments):
         lines += ['', f'[[{name}_segment]]', f'node = "{name}_{i:03d}"', f'index = {i}']
-    for z,label,kind in [(tail,"tail","plain"),(head,"head","drive")]:
-        lines += ['', f'[[{name}_support]]', f'z = {z}', f'y = {height}',
-                  f'r = {radius}', f'kind = "{kind}"', 'part = 0']
+    supports = [("plain", tail, height, radius), *belt_rollers(tail, head, height, radius),
+                ("drive", head, height, radius)]
+    for kind, z, y, r in supports:
+        lines += ["", f"[[{name}_support]]", f"z = {z:.6f}", f"y = {y:.6f}",
+                  f"r = {r:.6f}", f'kind = "{kind}"', "part = 0"]
+    for label in ("tail", "head"):
         lines += ['', f'[[{name}_pulley]]', f'node = "{name}_{label}"', f'radius_m = {radius}']
     return lines
 

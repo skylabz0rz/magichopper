@@ -17,7 +17,7 @@ local lift = machine.ram("lift_ram")
 local material = machine.value("material")
 local unloading = machine.value("unloading")
 local drillStroke = machine.value("drill_stroke")
-local maxStroke = 2.50
+local maxStroke = 2.85
 local centering = false
 local targetAngle = nil
 local pickupDrain, beltDrain = 0, 0
@@ -46,9 +46,9 @@ function step(dt)
         end
     end
     if machine.pressed("low") then
-        targetAngle = 6.5
+        targetAngle = 4.75
     elseif machine.pressed("high") then
-        targetAngle = 32
+        targetAngle = 30
     end
     local command = machine.lever("lift")
     if math.abs(command) > 0.05 then
@@ -136,7 +136,7 @@ function step(dt)
         plunge:ask(math.clamp((clearance + 0.12) / 0.20, -1, 1), 1)
     elseif skim then
         -- Follow the surface and limit stroke to a shallow scrape under the tracks.
-        local demand = math.min(clearance + 0.025, 1.82 - stroke)
+        local demand = math.min(clearance + 0.025, 2.12 - stroke)
         plunge:ask(math.clamp(demand / 0.16, -1, 1), 1)
     else
         plunge:ask(if stroke > 0.005 then -1 else 0, 1)

@@ -1,11 +1,11 @@
-# Dirt Town Magic Hopper 0.6
+# Dirt Town Magic Hopper 0.7
 
 Two Dirt Town mods, coded with OpenAI. Find both machines at the Forward Station under **Vehicles**.
 
 | Edition | Steam Workshop | Release ZIP | Requirements |
 | --- | --- | --- | --- |
-| Magic Hopper 0.6 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883854) | [Download vehicle and material plugin](https://github.com/skylabz0rz/magichopper/releases/download/v0.6.0/Magic-Hopper-0.6.zip) | Dirt Town Mod Loader with Extended Luau, plus the included Magic Hopper Material Feed plugin. Material generation is single-player. |
-| Quarry Hopper 0.4 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883337) | [Download vehicle](https://github.com/skylabz0rz/magichopper/releases/download/v0.6.0/Quarry-Hopper-0.4.zip) | Native Dirt Town mod. No external loader required. |
+| Magic Hopper 0.7 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883854) | [Download vehicle and material plugin](https://github.com/skylabz0rz/magichopper/releases/download/v0.7.0/Magic-Hopper-0.7.zip) | Dirt Town Mod Loader with Extended Luau, plus the included Magic Hopper Material Feed plugin. Material generation is single-player. |
+| Quarry Hopper 0.5 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883337) | [Download vehicle](https://github.com/skylabz0rz/magichopper/releases/download/v0.7.0/Quarry-Hopper-0.5.zip) | Native Dirt Town mod. No external loader required. |
 
 **Workshop subscribers using Magic Hopper** should install the [Dirt Town Mod Loader](https://github.com/veilednet/DirtTownModLoader/releases) separately. Extract only `mods/magic_hopper_materials` from the Magic Hopper ZIP into the game's `mods` folder beside `dirttown.exe`. Enable Extended Luau and restart. Steam supplies the vehicle itself.
 
@@ -46,7 +46,7 @@ To spread a strip, select **1** or **2**, aim the conveyor and press **G** for d
 
 Press the active material's button again to stop, or press the other material to switch. Material already on the belt travels to the truck after you stop or switch. The feed continues when you leave the seat. The ground-level panel also has both material buttons, stop, both height presets, and center.
 
-On a level pad the nominal outlet height is about **2.3–6.8 m**. The nominal feed rate is **9 m³/min**. Allow about three seconds for material to travel the length of the belt.
+On a level pad the nominal outlet height is about **2.3–7.1 m**. The nominal feed rates are **9 m³/min of dirt** and **27 m³/min of gravel** (120 and 360 grains per second). Both crawlers have 30 cm more chassis clearance, wider tracks, and an 800 kW engine. Allow about three seconds for material to travel the length of the belt.
 
 ## Build from source
 

@@ -1,6 +1,8 @@
-# Quarry Hopper 0.4
+# Quarry Hopper 0.5
 
 Quarry Hopper is the standalone version for Dirt Town's native Mods page and Steam Workshop. The crawler carries site material in an onboard bin. The rear pickup and the truck-loading conveyor have separate controls.
+
+The crawler has 30 cm more chassis clearance than version 0.4. The longer auger stroke preserves the reach for drilling and surface pickup.
 
 ## Gather, drive, unload
 

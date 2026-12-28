@@ -8,4 +8,6 @@ Park beside the truck and set P. Use U or O for a small or tall truck, J/L to sw
 
 This edition uses Dirt Town's native Workshop mod support. No external mod loader is required.
 
-Version 0.4. Coded with OpenAI.
+The crawler has 30 cm more chassis clearance, wider tracks, and more pulling power. Rollers support both runs of the discharge belt.
+
+Version 0.5. Coded with OpenAI.

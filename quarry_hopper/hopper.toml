@@ -15,7 +15,7 @@ part = "body"
 mass = 21000
 center_of_mass = [0.0, 0.74, -0.25]
 inertia_box = [1.9, 1.6, 2.7]
-friction = 0.95
+friction = 0.65
 damping = { linear = 0.06, angular = 0.48 }
 shape = [
   { box = [0.11, 0.17, 2.28], at = [-0.79, 0.57, -0.40] },
@@ -71,7 +71,7 @@ parent = "turntable"
 child = "conveyor"
 at = [0, 1.88, 1.15]
 axis = [-1, 0, 0]
-min_deg = 5
+min_deg = 3.25
 max_deg = 32
 start_deg = 10
 
@@ -210,25 +210,25 @@ seat = "operator"
 idle_rpm = 750
 rated_rpm = 2100
 start_s = 0.6
-power = 450000
+power = 800000
 governor = { range = "range.position", range_rpm = [1250, 1450, 1650, 1800, 1950, 2100], demand = "yard_drive.push", demand_free = 0.2, demand_full = 0.8, load_rpm = 200 }
 
 [[track_pair]]
 name = "tracks"
 x = 1.30
-axle_y = 0.48
-radius = 0.48
-width = 0.85
-stations = 11
+axle_y = 0.3
+radius = 0.6
+width = 0.96
+stations = 12
 spacing = 0.46
 flat_length = 0.46
 friction = 1.0
 keyed = 1.0
-shear_gain = 1.0
+shear_gain = 1.15
 wear = 2
-longitudinal_friction = 2.65
+longitudinal_friction = 3.0
 lateral_friction = 1.0
-rolling_resistance = 0.03
+rolling_resistance = 0.022
 compact_depth = 0.6
 
 [[filter]]
@@ -245,9 +245,9 @@ right = "track_input.right"
 brake = "drive_brake.value"
 range = { speed = "range.value" }
 mass = "machine"
-rimpull = 490000
+rimpull = 680000
 top_speed = 15.0
-stroke_s = 0.60
+stroke_s = 0.46
 brake_rise_s = 0.12
 pivot_speed = 0.23
 turn_speed = 0.28
@@ -338,7 +338,7 @@ child = "carriage"
 at = [0, 2.99, -3.06]
 axis = [0, -1, 0]
 min = 0
-max = 2.5
+max = 2.85
 
 [[ram]]
 name = "plunge_ram"

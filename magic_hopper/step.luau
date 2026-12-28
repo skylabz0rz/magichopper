@@ -6,15 +6,16 @@ local frame = machine.body("frame")
 local material = machine.value("material")
 local drillStroke = machine.value("drill_stroke")
 
--- 120 grains per second, about 9 m³ per minute.
-local grainsPerSecond = 120
+local dirtGrainsPerSecond = 120
+local gravelGrainsPerSecond = 3 * dirtGrainsPerSecond
 local beltTravelSeconds = 2.7
 local grainIndex = 0
+local gravelCell = 0
 local carry = 0
 local remaining = 0
 local targetAngle = nil
 local centering = false
-local maxStroke = 2.0
+local maxStroke = 2.40
 local strokeRate = 1.0
 local boreRadius = 0.46
 local boreDepth = 0.12
@@ -139,9 +140,9 @@ function step(dt)
         end
     end
     if machine.pressed("low") then
-        targetAngle = 6.5
+        targetAngle = 4.75
     elseif machine.pressed("high") then
-        targetAngle = 32
+        targetAngle = 30
     end
     local command = machine.lever("lift")
     if math.abs(command) > 0.05 then
@@ -197,15 +198,33 @@ function step(dt)
         local right = vector.cross(up, forward)
         local mouth = frame:position() + 2.55 * up + 1.15 * forward
         local velocity = frame:velocity()
+        local grainsPerSecond = if selection == 2 then gravelGrainsPerSecond else dirtGrainsPerSecond
         carry += math.clamp(dt, 0, 0.05) * grainsPerSecond
         local count = math.floor(carry)
         carry -= count
-        for _ = 1, count do
-            grainIndex = (grainIndex + 1) % 24
-            local offset = ((grainIndex % 6) - 2.5) * 0.125
-            local depth = (math.floor(grainIndex / 6) - 1.5) * 0.125
-            local p = mouth + offset * right + depth * forward
-            magic_hopper.feed(selection, p.x, p.y, p.z, velocity.x, velocity.y, velocity.z)
+        local fed = 0
+        -- Spread gravel over the chute cross-section so a fresh grain has room.
+        -- A full grain pool must never leave a backlog for the next tick.
+        local tries = if selection == 2 then 3 * count else count
+        for _ = 1, tries do
+            local offset, depth, height
+            if selection == 2 then
+                -- Visit all 7 x 5 x 4 cells before reusing a position.
+                gravelCell = (gravelCell + 47) % 140
+                offset = (gravelCell % 7 - 3) * 0.125
+                depth = (math.floor(gravelCell / 7) % 5 - 2) * 0.14
+                height = math.floor(gravelCell / 35) * 0.16 - 0.31
+            else
+                grainIndex = (grainIndex + 1) % 24
+                offset = ((grainIndex % 6) - 2.5) * 0.125
+                depth = (math.floor(grainIndex / 6) - 1.5) * 0.125
+                height = 0
+            end
+            local p = mouth + offset * right + depth * forward + height * up
+            if magic_hopper.feed(selection, p.x, p.y, p.z, velocity.x, velocity.y, velocity.z) then
+                fed += 1
+                if fed == count then break end
+            end
         end
         remaining = beltTravelSeconds
     else

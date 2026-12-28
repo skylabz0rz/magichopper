@@ -11,7 +11,7 @@ function render(dt)
     if feeding then
         beaconAngle = (beaconAngle + dt * 210) % 360
     end
-    outer:slide(vector.create(0, -0.875 * extension, 0))
-    inner:slide(vector.create(0, -1.6875 * extension, 0))
+    outer:slide(vector.create(0, -0.998 * extension, 0))
+    inner:slide(vector.create(0, -1.924 * extension, 0))
     beacon:turn(beaconAngle)
 end
