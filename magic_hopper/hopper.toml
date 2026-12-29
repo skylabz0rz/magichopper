@@ -133,7 +133,7 @@ prompts = [{ text = "Set tall discharge height" }]
 name = "dirt"
 kind = "press"
 label = "Dirt"
-key = "G"
+key = "["
 prompts = [{ text = "Toggle dirt feed" }]
 
 [[control]]

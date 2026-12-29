@@ -1,7 +1,7 @@
 The Quarry Hopper is a tracked machine for gathering site material, carrying it across the yard, and unloading it into a waiting dump truck. Its twin rear augers feed an onboard bin. The truck-loading conveyor has its own controls, so you can fill the bin before driving to the truck.
 
 [b]Getting started[/b]
-Order Quarry Hopper at the Forward Station under Vehicles. Stop over dirt, set the parking brake (P), and press G to drill. Use N to crush loose rocks that fit the rear pickup. For a shallow dirt pass, release P, select travel range 1 or 2, press G, and drive.
+Order Quarry Hopper at the Forward Station under Vehicles. Stop over dirt, set the parking brake (P), and press the left bracket key to drill. Use N to crush loose rocks that fit the rear pickup. For a shallow dirt pass, release P, select travel range 1 or 2, press the left bracket key, and drive.
 
 [b]Unloading[/b]
 Park beside the truck and set P. Use U or O for a small or tall truck, J/L to swivel, and I/K to fine-tune the height. M starts and stops the discharge conveyor. Press 0 on the number row to stop collection and close the outlet.
@@ -10,4 +10,4 @@ This edition uses Dirt Town's native Workshop mod support. No external mod loade
 
 The crawler has 30 cm more chassis clearance, wider tracks, and more pulling power. Rollers support both runs of the discharge belt.
 
-Version 0.6. Coded with OpenAI.
+Version 0.7. Coded with OpenAI.

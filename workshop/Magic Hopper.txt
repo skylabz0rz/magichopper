@@ -1,13 +1,14 @@
-[b]Requires Dirt Town Mod Loader, Extended Luau, and the separate Magic Hopper Material Feed plugin. Material generation works in single-player.[/b]
+[b]Single-player only. Incompatible with multiplayer.[/b]
+Requires Dirt Town Mod Loader, Extended Luau, and the separate Magic Hopper Material Feed plugin.
 
 The Magic Hopper supplies dirt and crushed rock on demand. Use the tracked hopper to fill small or tall dump trucks, or swivel the conveyor and lay a strip while driving in range 1 or 2. The auger lowers to the ground before material starts flowing.
 
 [b]Setup[/b]
-Subscribe here for the vehicle. Install [url=https://github.com/veilednet/DirtTownModLoader/releases]Dirt Town Mod Loader[/url] and download the [url=https://github.com/skylabz0rz/magichopper/releases/download/v0.8.0/Magic-Hopper-0.8.zip]Magic Hopper 0.8 ZIP with the material plugin[/url]. From that ZIP, copy mods/magic_hopper_materials into the mods folder beside dirttown.exe. The Workshop subscription supplies the vehicle files. Set extended luau = true in mod_configs/mod_loader.ini and restart Dirt Town. The material plugin targets game build 8bc760ee0dcf.
+Subscribe here for the vehicle. Install [url=https://github.com/veilednet/DirtTownModLoader/releases]Dirt Town Mod Loader[/url] and download the [url=https://github.com/skylabz0rz/magichopper/releases/download/v0.9.0/Magic-Hopper-0.9.zip]Magic Hopper 0.9 ZIP with the material plugin[/url]. From that ZIP, copy mods/magic_hopper_materials into the mods folder beside dirttown.exe. The Workshop subscription supplies the vehicle files. Set extended luau = true in mod_configs/mod_loader.ini and restart Dirt Town. The material plugin targets game build 8bc760ee0dcf.
 
 [b]Controls[/b]
-Order Magic Hopper under Vehicles at the Forward Station. G toggles dirt and N toggles crushed rock. U/O select the low and tall truck heights, I/K adjusts the height, and J/L swivels the conveyor. Press 0 on the number row to stop feeding and let the belt clear.
+Order Magic Hopper under Vehicles at the Forward Station. The left bracket key toggles dirt and N toggles crushed rock. U/O select the low and tall truck heights, I/K adjusts the height, and J/L swivels the conveyor. Press 0 on the number row to stop feeding and let the belt clear.
 
 The gravel setting feeds three times as much material as the dirt setting. Both belt runs have support rollers, and the crawler has higher ground clearance and more pulling power.
 
-Version 0.8. Coded with OpenAI.
+Version 0.9. Coded with OpenAI.

@@ -1,11 +1,11 @@
-# Dirt Town Magic Hopper 0.8
+# Dirt Town Magic Hopper 0.9
 
 Two Dirt Town mods, coded with OpenAI. Find both machines at the Forward Station under **Vehicles**.
 
 | Edition | Steam Workshop | Release ZIP | Requirements |
 | --- | --- | --- | --- |
-| Magic Hopper 0.8 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883854) | [Download vehicle and material plugin](https://github.com/skylabz0rz/magichopper/releases/download/v0.8.0/Magic-Hopper-0.8.zip) | Dirt Town Mod Loader with Extended Luau, plus the included Magic Hopper Material Feed plugin. Material generation is single-player. |
-| Quarry Hopper 0.6 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883337) | [Download vehicle](https://github.com/skylabz0rz/magichopper/releases/download/v0.8.0/Quarry-Hopper-0.6.zip) | Native Dirt Town mod. No external loader required. |
+| Magic Hopper 0.9 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883854) | [Download vehicle and material plugin](https://github.com/skylabz0rz/magichopper/releases/download/v0.9.0/Magic-Hopper-0.9.zip) | Dirt Town Mod Loader with Extended Luau, plus the included Magic Hopper Material Feed plugin. Single-player only. Incompatible with multiplayer. |
+| Quarry Hopper 0.7 | [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883337) | [Download vehicle](https://github.com/skylabz0rz/magichopper/releases/download/v0.9.0/Quarry-Hopper-0.7.zip) | Native Dirt Town mod. No external loader required. |
 
 **Workshop subscribers using Magic Hopper** should install the [Dirt Town Mod Loader](https://github.com/veilednet/DirtTownModLoader/releases) separately. Extract only `mods/magic_hopper_materials` from the Magic Hopper ZIP into the game's `mods` folder beside `dirttown.exe`. Enable Extended Luau and restart. Steam supplies the vehicle itself.
 
@@ -35,14 +35,14 @@ Use the two chassis-mounted steps to reach the operator seat under the striped u
 | **U / O** | Select the low or tall truck preset |
 | **J / L** | Swivel the discharge chute up to 70° either way |
 | **Y** | Return the conveyor to the centerline |
-| **G** | Toggle dirt on or off |
+| **Left bracket** | Toggle dirt on or off |
 | **N** | Toggle crushed rock on or off |
 | **0** (number row) | Stop the feed and let the conveyor clear |
 | **B** | Toggle the yellow warning light |
 
 The six commanded track speeds are **1.5, 3.5, 6, 9, 12 and 15 m/s**. Use range 1 to line up the chute and range 6 for an open run. Ground speed depends on traction and load.
 
-To spread a strip, select **1** or **2**, aim the conveyor and press **G** for dirt or **N** for crushed rock. You can start the feed while driving forward or in reverse, or start parked and then pull away. Allow the auger to lower and the first material to reach the end of the belt. Shifting up while spreading or rolling faster than **3.85 m/s** stops new feed and lets the belt clear.
+To spread a strip, select **1** or **2**, aim the conveyor and press **Left bracket** for dirt or **N** for crushed rock. You can start the feed while driving forward or in reverse, or start parked and then pull away. Allow the auger to lower and the first material to reach the end of the belt. Shifting up while spreading or rolling faster than **3.85 m/s** stops new feed and lets the belt clear.
 
 Press the active material's button again to stop, or press the other material to switch. Material already on the belt travels to the truck after you stop or switch. The feed continues when you leave the seat. The ground-level panel also has both material buttons, stop, both height presets, and center.
 
