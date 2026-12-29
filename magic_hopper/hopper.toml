@@ -150,12 +150,26 @@ label = "Stop feed"
 key = "0"
 prompts = [{ text = "Stop material feed" }]
 
+[[control]]
+name = "output_down"
+kind = "press"
+label = "Decrease output"
+key = "F3"
+prompts = [{ text = "Decrease material output" }]
+
+[[control]]
+name = "output_up"
+kind = "press"
+label = "Increase output"
+key = "F4"
+prompts = [{ text = "Increase material output" }]
+
 [[panel]]
 name = "feed_panel"
 body = "frame"
 at = [1.72, 1.54, 0.44]
 reach = 1.45
-controls = ["dirt", "rock", "stop", "low", "high", "home"]
+controls = ["dirt", "rock", "stop", "output_down", "output_up", "low", "high", "home"]
 
 [[value]]
 name = "material"
@@ -163,12 +177,15 @@ name = "material"
 [[value]]
 name = "drill_stroke"
 
+[[value]]
+name = "output_level"
+
 [[belt]]
 name = "main"
 body = "conveyor"
 loop = "main"
 speed = 4
-area = 0.16
+area = 0.20
 rider_lift = 0.065
 hood = { front = 0.43, foot = -0.49 }
 drop = 0.30

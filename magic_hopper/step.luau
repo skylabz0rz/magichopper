@@ -6,11 +6,11 @@ local frame = machine.body("frame")
 local material = machine.value("material")
 local drillStroke = machine.value("drill_stroke")
 
-local dirtGrainsPerSecond = 120
-local gravelGrainsPerSecond = 3 * dirtGrainsPerSecond
+local outputLevel = machine.value("output_level")
+local baseRate = 360
+local rateStep = 60
 local beltTravelSeconds = 2.7
-local grainIndex = 0
-local gravelCell = 0
+local feedCell = 0
 local carry = 0
 local remaining = 0
 local targetAngle = nil
@@ -157,6 +157,15 @@ function step(dt)
         end
     end
 
+    local level = math.clamp(math.round(outputLevel:get()), -3, 3)
+    local increase = machine.pressed("output_up")
+    local decrease = machine.pressed("output_down")
+    if increase ~= decrease then
+        level = math.clamp(level + (if increase then 1 else -1), -3, 3)
+        outputLevel:set(level)
+        machine.toast(string.format("Hopper output: %d grains/sec", baseRate + rateStep * level))
+    end
+
     local selection = material:get()
     local dirtPressed, rockPressed = machine.pressed("dirt"), machine.pressed("rock")
     if machine.pressed("stop") then
@@ -198,28 +207,17 @@ function step(dt)
         local right = vector.cross(up, forward)
         local mouth = frame:position() + 2.55 * up + 1.15 * forward
         local velocity = frame:velocity()
-        local grainsPerSecond = if selection == 2 then gravelGrainsPerSecond else dirtGrainsPerSecond
+        local grainsPerSecond = baseRate + rateStep * level
         carry += math.clamp(dt, 0, 0.05) * grainsPerSecond
         local count = math.floor(carry)
         carry -= count
         local fed = 0
-        -- Spread gravel over the chute cross-section so a fresh grain has room.
-        -- A full grain pool must never leave a backlog for the next tick.
-        local tries = if selection == 2 then 3 * count else count
-        for _ = 1, tries do
-            local offset, depth, height
-            if selection == 2 then
-                -- Visit all 7 x 5 x 4 cells before reusing a position.
-                gravelCell = (gravelCell + 47) % 140
-                offset = (gravelCell % 7 - 3) * 0.125
-                depth = (math.floor(gravelCell / 7) % 5 - 2) * 0.14
-                height = math.floor(gravelCell / 35) * 0.16 - 0.31
-            else
-                grainIndex = (grainIndex + 1) % 24
-                offset = ((grainIndex % 6) - 2.5) * 0.125
-                depth = (math.floor(grainIndex / 6) - 1.5) * 0.125
-                height = 0
-            end
+        -- Cycle through the whole intake for both materials; discard blocked attempts this tick.
+        for _ = 1, math.min(12 * count, 140) do
+            feedCell = (feedCell + 47) % 140
+            local offset = (feedCell % 7 - 3) * 0.125
+            local depth = (math.floor(feedCell / 7) % 5 - 2) * 0.14
+            local height = math.floor(feedCell / 35) * 0.16 - 0.31
             local p = mouth + offset * right + depth * forward + height * up
             if magic_hopper.feed(selection, p.x, p.y, p.z, velocity.x, velocity.y, velocity.z) then
                 fed += 1

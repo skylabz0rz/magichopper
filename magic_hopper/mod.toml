@@ -1,7 +1,7 @@
 format = 2
 id = "magic_hopper"
 name = "Magic Hopper"
-version = 9
+version = 10
 
 [[item]]
 id = "mh_loader"
